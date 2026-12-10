@@ -23,6 +23,11 @@
 - （正）: 次文予測**に類するタスクなどを組み合わせて**事前学習モデルを学習する**Universal Sentence Encoder**というような手法もありましたが、
 - （メモ）: 手法の名前は Universal Sentence Encoder でした（Cer et al., EMNLP 2018）。また、次文予測だけでなく、対話の応答予測や自然言語推論も組み合わせたマルチタスク学習です。すみません。
 
+#### p.20
+- （誤）: 訓練時間を増やすためには**GPUの枚数を増やす必要があります**。
+- （正）: 訓練の計算量（GPU時間）を増やすためには**GPUの枚数を増やすか、より長い時間GPUを使う必要があります**。
+- （メモ）: GPU の枚数を増やすと訓練にかかる時間はむしろ短くなります。言いたかったのは計算量のことでした。すみません。
+
 #### p.21
 - （誤）: zero-shot 学習（zero-shot **leanring**）
 - （正）: zero-shot 学習（zero-shot **learning**）
@@ -99,6 +104,11 @@
 - （正）: **GPU** で訓練する場合と比較すると
 - （メモ）: 比較対象の CPU と GPU が逆でした。すみません。
 
+#### p.74
+- （誤）: WMT（**Workshop on Machine Translation**）
+- （正）: WMT（**Conference on Machine Translation**）
+- （メモ）: 2006〜2015 年は Workshop on Statistical Machine Translation、2016 年からは Conference on Machine Translation という名称で、「Workshop on Machine Translation」という名称の時期はありませんでした。すみません。
+
 #### p.76
 - （誤）: ここでは入力の頭に<CLS>を入れ、次に英語の文に対応するトークン列、<SEP>、最後に日本語の文に対応するトークン列を入れて入力とし、
 - （正）: ここでは入力の頭に<CLS>**（XLM-RoBERTa では `<s>`）**を入れ、次に英語の文に対応するトークン列、<SEP>**（XLM-RoBERTa では `</s></s>`）**、最後に日本語の文に対応するトークン列を入れて入力とし、
@@ -122,6 +132,11 @@
 - （誤）: **トークン内の文字列から**トークンのベクトル表現を作るFlair embeddings
 - （正）: **文全体を文字単位で読む言語モデルから、文字の情報と文脈の両方を考慮した**トークンのベクトル表現を作るFlair embeddings
 - （メモ）: Flair embeddings（Akbik et al., COLING 2018）は、前向きと後ろ向きの文字レベル言語モデルに文全体を読ませます。単語の末尾と先頭の位置での隠れ状態を、その単語のベクトルにします。単語内の文字だけから作るのではありませんでした。すみません。
+
+#### p.91
+- （誤）: イチゴ（strawberry）やラズベリー（raspberry）のような**-berryという接尾辞と異なり**、
+- （正）: イチゴ（strawberry）やラズベリー（raspberry）のような**単独でも単語になるberryと異なり**、
+- （メモ）: berry は単独で使える自由形態素で、strawberry や raspberry は接尾辞の付いた派生語ではなく複合語でした。すみません。
 
 #### p.92
 - （誤）: 現在ライセンスがよくわからないという問題があります（そのため例えばDebian Linuxでは**non-freeに分類されています**）。
@@ -351,6 +366,11 @@
 - （誤）: 単語nグラム言語モデルに単純なバックオフ（高次のnグラムを低次のnグラムで**補間する**手法）を使うことで、
 - （正）: 単語nグラム言語モデルに単純なバックオフ（高次のnグラムが**観測されないときに低次のnグラムの値で代用する**手法）を使うことで、
 - （メモ）: Stupid Backoff は、高次の n グラムがないときだけ低次の n グラムに切り替える（係数 0.4 を掛ける）バックオフで、補間ではありません（Brants et al., EMNLP-CoNLL 2007）。すみません。
+
+#### p.211
+- （誤）: ちなみにEMNLPは自然言語処理のトップカンファレンスの1つですが、**最初の6回はWorkshop on Very Large Corporaと呼ばれていました**。
+- （正）: ちなみにEMNLPは自然言語処理のトップカンファレンスの1つですが、**前身の1つはWorkshop on Very Large Corpora（1993〜98年に6回開催）でした**。
+- （メモ）: EMNLP 自体は 1996 年に始まり、1998 年までは Workshop on Very Large Corpora と別々に開催され、1999 年と 2000 年は合同で開催されました（[SIGDAT](https://www.cs.jhu.edu/~yarowsky/sigdat.html)）。すみません。
 
 #### p.212
 - （誤）: Conference on Neural Information **Systems**
