@@ -99,7 +99,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/11/25
   - （書籍 2-3・2-4・4-2-4）WMT22 の英日翻訳 13 システムの訳文と人手評価を使い、参照訳を使う評価（BLEU・chrF・BERTScore・COMET）と参照訳を使わない品質推定 (COMET-QE) の人手評価との相関を、文単位とシステム単位で比べます。参照訳が 1 つしかないために正しい言い換えが低く出る例と、参照訳を増やすと相関が上がる様子も確認できます。
 - **GPU 必須** · [Eole による英日ニューラル機械翻訳演習](notebooks/ch4_eole.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_eole.ipynb)
-  - 最終確認 2026/11/21
+  - 最終確認 2026/12/11
   - （書籍 4-4「演習：機械翻訳」）田中コーパスで英日のニューラル機械翻訳を訓練し、開発データの BLEU でチェックポイントを選んで、テストデータの訳文を評価します。
   - 書籍からの変更：書籍で使っている `fairseq` は 2022 年で開発が止まっていて Colab では動かせないので、[Eole](https://github.com/eole-nlp/eole) を使います（Colab の Python 3.13 では依存ライブラリが入らないので、`uv` で Python 3.12 の環境を作ります）。コマンドと設定ファイルの対応表はノートブックの末尾にあります。以前に掲載していた OpenNMT-py 版のノートブック（OpenNMT-py は 2024 年の v3.5.1 で開発が止まり、Eole が後継です）は[アーカイブ](misc/ch4_opennmt.ipynb)にあります。
 - **GPU 推奨** · [対話システムの基礎（ルールベース・検索型・タスク指向対話・検索拡張生成 RAG・評価・生成ベース）](notebooks/ch4_dialogue.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_dialogue.ipynb)
