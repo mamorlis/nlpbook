@@ -101,7 +101,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
 - **GPU 必須** · [Eole による英日ニューラル機械翻訳演習](notebooks/ch4_eole.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_eole.ipynb)
   - 最終確認 2026/11/21
   - （書籍 4-4「演習：機械翻訳」）田中コーパスで英日のニューラル機械翻訳を訓練し、開発データの BLEU でチェックポイントを選んで、テストデータの訳文を評価します。
-  - 書籍からの変更：書籍の OpenNMT-py は 2024 年の v3.5.1 で開発が止まっているので、後継の [Eole](https://github.com/eole-nlp/eole) を使います（Colab の Python 3.13 では依存ライブラリが入らないので、`uv` で Python 3.12 の環境を作ります）。コマンドと設定ファイルの対応表はノートブックの末尾にあり、旧 OpenNMT-py 版のノートブックは[アーカイブ](misc/ch4_opennmt.ipynb)にあります。`fairseq` は 2022 年で開発が止まっていて、Colab では動かせません。
+  - 書籍からの変更：書籍で使っている `fairseq` は 2022 年で開発が止まっていて Colab では動かせないので、[Eole](https://github.com/eole-nlp/eole) を使います（Colab の Python 3.13 では依存ライブラリが入らないので、`uv` で Python 3.12 の環境を作ります）。コマンドと設定ファイルの対応表はノートブックの末尾にあります。以前に掲載していた OpenNMT-py 版のノートブック（OpenNMT-py は 2024 年の v3.5.1 で開発が止まり、Eole が後継です）は[アーカイブ](misc/ch4_opennmt.ipynb)にあります。
 - **GPU 推奨** · [対話システムの基礎（ルールベース・検索型・タスク指向対話・検索拡張生成 RAG・評価・生成ベース）](notebooks/ch4_dialogue.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_dialogue.ipynb)
   - 最終確認 2026/11/25
   - （書籍 4-3）ルールベース対話、TF-IDF による用例検索型対話、意図分類とスロット抽出による複数ターンのタスク指向対話、宿泊規約を使った RAG 対話を実装し、BLEU の限界や Joint Goal Accuracy などの対話の評価を確かめます。第 7 節では軽量のオープン LLM (Qwen2.5-1.5B-Instruct) で同じ質問に生成で応答させ、用例検索型・テンプレート型 RAG と流暢さ・多様性・ハルシネーション・応答速度を比べます（第 7 節のみ GPU）。
