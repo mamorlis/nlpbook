@@ -28,7 +28,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 1-5・2-2）[サンプルデータ](misc/covid-annotation.csv)を第2章の SVM・BERT の演習と同じ分割で使い、TF-IDF とロジスティック回帰のベースライン、特徴量の重み、誤分類のエラー分析を確かめます。テストデータを見ずに訓練データの交差検証と開発データだけで素性を設計し直すアブレーションもします。
 - **GPU 推奨** · [英日機械翻訳の品質推定](notebooks/ch1_qe.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch1_qe.ipynb)
-  - 最終確認 2026/11/21
+  - 最終確認 2026/12/11
   - （書籍 2-4「演習：品質推定」）WMT21 の英日品質推定データで XLM-R をファインチューニングし、WMT22 のデータで人手評価との相関を COMET-QE と比べます。大きく外した翻訳の事例も確かめます。
   - 書籍からの変更：データを WMT21・WMT22 の品質推定タスクの英日翻訳のデータ（人手評価のスコア付き、それぞれ 1,000 文）に変え、2021 年以降更新されていない TransQuest の代わりに Transformers の `Trainer` で同じ構成のモデルを訓練します。
 
@@ -46,7 +46,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 2-1-2）共起行列の PPMI と SVD で静的な単語埋め込みを作って類似語の検索と可視化をし、多義語が 1 つのベクトルに潰れる限界を確かめます。文脈付き埋め込み（簡易な自己注意と日本語 BERT）で、多義語が文脈ごとに分かれる様子も見ます。
 - **GPU 推奨** · [日本語 BERT モデルによる文書分類](notebooks/ch2_bert.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_bert.ipynb)
-  - 最終確認 2026/11/21
+  - 最終確認 2026/12/11
   - （書籍 2-2）日本語 BERT を[サンプルデータ](misc/covid-annotation.csv)（1,000 件）でファインチューニングして文書分類し、誤り分析と、同じテスト分割での TF-IDF とロジスティック回帰との比較をします。
   - 以前のノートブックからの変更：Transformers 5 で動くように更新し、東北大の BERT のモデル名を `cl-tohoku` から現在の `tohoku-nlp/bert-base-japanese-v3` に変えました。
 - **CPU** · [多クラス分類と多ラベル分類（評価指標と訓練 CV による閾値選択）](notebooks/ch2_multilabel.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_multilabel.ipynb)
@@ -106,7 +106,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 4-3）ルールベース対話、TF-IDF による用例検索型対話、意図分類とスロット抽出による複数ターンのタスク指向対話、宿泊規約を使った RAG 対話を実装し、BLEU の限界や Joint Goal Accuracy などの対話の評価を確かめます。第 7 節では軽量のオープン LLM (Qwen2.5-1.5B-Instruct) で同じ質問に生成で応答させ、用例検索型・テンプレート型 RAG と流暢さ・多様性・ハルシネーション・応答速度を比べます（第 7 節のみ GPU）。
 - **GPU 推奨** · [軽量オープン LLM によるプロンプト演習とハルシネーション抑制](notebooks/ch4_llm_prompt.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_llm_prompt.ipynb)
-  - 最終確認 2026/11/21
+  - 最終確認 2026/12/11
   - （書籍 第1章 練習問題 4・5、4-2・4-3）API キーのいらない軽量のオープン LLM (`Qwen/Qwen2.5-1.5B-Instruct`) で分類・要約・翻訳をプロンプトで実行し、ゼロショットと 3-shot の比較、根拠文書を与えたときのハルシネーションの抑制、デコード戦略（貪欲法・ビームサーチ・サンプリング）の違いを確かめます。
 
 ### 第5章
