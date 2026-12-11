@@ -128,7 +128,7 @@
 - NLP クックブックの関連レシピ:
   - [12. テキスト分類](https://github.com/mamorlis/nlpcookbook#12-テキスト分類)：[マルチラベル 12-10](https://github.com/mamorlis/nlpcookbook/blob/main/notebooks/12_classification/multilabel.ipynb)
 
-**ノートブックで確認** (CPU) — 多ラベル分類の演習で、Top-1 の多クラス分類と閾値による多ラベル分類を比べ、Subset Accuracy と Micro-F1 の差が開く理由を予測確率の表から説明する。ラベルの共起が強いときに Classifier Chains が効くことも確かめる。
+**ノートブックで確認** (CPU) — 多ラベル分類の演習で、Top-1 の多クラス分類と閾値による多ラベル分類を比べ、Subset Accuracy と Micro-F1 の差が開く理由を予測確率の表から説明する。ラベルの共起を使う Classifier Chains も試す（テストデータが少ないので、差は参考程度に見る）。
 
 ### 3
 
