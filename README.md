@@ -80,7 +80,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 3-3）編集距離によるスペル訂正、n-gram 言語モデルによる誤り検出、両者を組み合わせた雑音のある通信路モデルを実装し、文法誤り訂正の編集単位の F0.5 評価を確かめます。発展として、外来語の逆音訳 (Knight & Graehl 1997) も試します。
 - **GPU 必須** · [Fast GECToR と W&I による英語誤り検出・訂正](notebooks/ch3_gector.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch3_gector.ipynb)
-  - 最終確認 2026/11/25
+  - 最終確認 2026/12/11
   - （書籍 3-4「演習：文法誤り検出・訂正」）Fast GECToR を W&I+LOCNESS で訓練し、開発データの ERRANT の F0.5 でチェックポイントと誤り検出の閾値を選んで、英語の誤り訂正を評価します。後半では、ERRANT の誤りタイプ別の評価で語順やつづり・内容語の置換の再現率が低いことと、編集タグ 1 回で表せない訂正はほとんど直せないことを確かめます（練習問題 3-3）。
   - 書籍からの変更：データを cLang-8 から、申請なしで使える W&I+LOCNESS v2.1 に変え、1 つのノートブックで最後まで実行できるようにしました。Fast GECToR は 2023 年以降更新されていないので、`uv` で Python 3.10 の環境を作ります。
 
