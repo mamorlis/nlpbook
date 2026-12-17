@@ -13,6 +13,14 @@
 
 GPU を使う場合は、Colab の「ランタイム」→「ランタイムのタイプを変更」で、ハードウェア アクセラレータに GPU（T4 など）を選んでください。
 
+ローカル環境で CPU 向けノートブックを実行する場合は、[requirements.txt](requirements.txt) を利用できます（`pip install -r requirements.txt`）。
+
+**書籍の演習ノートブック（4 本）**:
+[2-4 品質推定](notebooks/ch1_qe.ipynb) · [3-4 文法誤り検出・訂正](notebooks/ch3_gector.ipynb) · [4-4 機械翻訳](notebooks/ch4_eole.ipynb) · [5-6 アノテーション](notebooks/ch5_annotation.ipynb)
+
+**章別の本数（計 32 本：CPU 24 / GPU 推奨 6 / GPU 必須 2）**:
+[第1章](#第1章)（4 本：CPU 4） / [第2章](#第2章)（9 本：CPU 7・GPU 推奨 2） / [第3章](#第3章)（6 本：CPU 4・GPU 推奨 1・GPU 必須 1） / [第4章](#第4章)（7 本：CPU 3・GPU 推奨 3・GPU 必須 1） / [第5章](#第5章)（6 本：CPU 6）
+
 ### 第1章
 
 - **CPU** · [分類タスクの評価尺度と閾値調整（Fβ・特異度・不均衡データ・統計的有意差検定）](notebooks/ch1_evaluation.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch1_evaluation.ipynb)
@@ -27,14 +35,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
 - **CPU** · [TF-IDF と線形モデルによる文書分類ベースライン・エラー分析](notebooks/ch1_tfidf_baseline.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch1_tfidf_baseline.ipynb)
   - 最終確認 2026/12/11
   - （書籍 1-5・2-2）[サンプルデータ](misc/covid-annotation.csv)を第2章の SVM・BERT の演習と同じ分割で使い、TF-IDF とロジスティック回帰のベースライン、特徴量の重み、誤分類のエラー分析を確かめます。テストデータを見ずに訓練データの交差検証と開発データだけで素性を設計し直すアブレーションもします。
-- **GPU 推奨** · [英日機械翻訳の品質推定](notebooks/ch1_qe.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch1_qe.ipynb)
-  - 最終確認 2026/12/11
-  - （書籍 2-4「演習：品質推定」）WMT21 の英日品質推定データで XLM-R をファインチューニングし、WMT22 のデータで人手評価との相関を COMET-QE と比べます。大きく外した翻訳の事例も確かめます。
-  - 書籍からの変更：データを WMT21・WMT22 の品質推定タスクの英日翻訳のデータ（人手評価のスコア付き、それぞれ 1,000 文）に変え、2021 年以降更新されていない TransQuest の代わりに Transformers の `Trainer` で同じ構成のモデルを訓練します。
-
 ### 第2章
-
-書籍 2-4「演習：品質推定」は、[第1章に掲載している英日機械翻訳の品質推定](notebooks/ch1_qe.ipynb)に対応します。
 
 - **CPU** · [評価極性辞書と文単位・文書単位の極性分析](notebooks/ch2_sentiment_lexicon.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_sentiment_lexicon.ipynb)
   - 最終確認 2026/12/11
@@ -46,7 +47,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 2-1-2）共起行列の PPMI と SVD で静的な単語埋め込みを作って類似語の検索と可視化をし、多義語が 1 つのベクトルに潰れる限界を確かめます。文脈付き埋め込み（簡易な自己注意と日本語 BERT）で、多義語が文脈ごとに分かれる様子も見ます。
 - **GPU 推奨** · [日本語 BERT モデルによる文書分類](notebooks/ch2_bert.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_bert.ipynb)
-  - 最終確認 2026/12/11
+  - 最終確認 2026/12/17
   - （書籍 2-2）日本語 BERT を[サンプルデータ](misc/covid-annotation.csv)（1,000 件）でファインチューニングして文書分類し、誤り分析と、同じテスト分割での TF-IDF とロジスティック回帰との比較をします。
   - 以前のノートブックからの変更：Transformers 5 で動くように更新し、東北大の BERT のモデル名を `cl-tohoku` から現在の `tohoku-nlp/bert-base-japanese-v3` に変えました。
 - **CPU** · [多クラス分類と多ラベル分類（評価指標と訓練 CV による閾値選択）](notebooks/ch2_multilabel.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_multilabel.ipynb)
@@ -61,6 +62,10 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
 - **CPU** · [ランキング問題と順位評価指標（Kendall's τ・Spearman's ρ・nDCG）](notebooks/ch2_ranking.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch2_ranking.ipynb)
   - 最終確認 2026/12/11
   - （書籍 2-3）Kendall の τ・Spearman の ρ・nDCG を定義式から実装し、[サンプルデータ](misc/phrase-annotation.csv)で Pairwise ランキングと Pointwise 回帰を比べます。スコアを単調に変換しても、ランキングの予測順位が変わらないことも確かめます。
+- **GPU 推奨** · [英日機械翻訳の品質推定](notebooks/ch1_qe.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch1_qe.ipynb)
+  - 最終確認 2026/12/17
+  - （書籍 2-4「演習：品質推定」）WMT21 の英日品質推定データで XLM-R をファインチューニングし、WMT22 のデータで人手評価との相関を COMET-QE と比べます。大きく外した翻訳の事例も確かめます。
+  - 書籍からの変更：データを WMT21・WMT22 の品質推定タスクの英日翻訳のデータ（人手評価のスコア付き、それぞれ 1,000 文）に変え、2021 年以降更新されていない TransQuest の代わりに Transformers の `Trainer` で同じ構成のモデルを訓練します。（既存リンク維持のためファイル名は `ch1_qe.ipynb` のままとしています。）
 
 ### 第3章
 
@@ -68,7 +73,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 3-1）ガゼッティアの最長一致と多義語の誤マッチの対策、BIO タグと `sklearn-crfsuite` による素性テンプレートの比較、`SentencePiece` のサブワードと BIO ラベルの整合を確かめます。
 - **GPU 推奨** · [BERT による固有表現認識 (Token Classification)](notebooks/ch3_bert_ner.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch3_bert_ner.ipynb)
-  - 最終確認 2026/12/11
+  - 最終確認 2026/12/17
   - （書籍 3-1）日本語 BERT を Token Classification としてファインチューニングし、`seqeval` でエンティティ単位の F1 を測ります。訓練データにない固有表現への汎化をガゼッティアと比べ、エラー分析をします。
 - **CPU** · [形態素解析とサブワード分割（分割単位・正規化・未知語処理・Subword Regularization）](notebooks/ch3_morphology_ner.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch3_morphology_ner.ipynb)
   - 最終確認 2026/12/11
@@ -80,7 +85,7 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 3-3）編集距離によるスペル訂正、n-gram 言語モデルによる誤り検出、両者を組み合わせた雑音のある通信路モデルを実装し、文法誤り訂正の編集単位の F0.5 評価を確かめます。発展として、外来語の逆音訳 (Knight & Graehl 1997) も試します。
 - **GPU 必須** · [Fast GECToR と W&I による英語誤り検出・訂正](notebooks/ch3_gector.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch3_gector.ipynb)
-  - 作文単位の新しい分割を確認済み。GPU での再訓練・評価は未実施（以前の結果はノートブックから参照できます）。
+  - 最終確認 2026/12/17
   - （書籍 3-4「演習：文法誤り検出・訂正」）Fast GECToR を W&I+LOCNESS で訓練し、開発データの ERRANT の F0.5 でチェックポイントと誤り検出の閾値を選んで、英語の誤り訂正を評価します。後半では、ERRANT の誤りタイプ別の再現率を比較し、編集タグ 1 回で表せる訂正と表せない訂正を区別します（練習問題 3-3）。
   - 書籍からの変更：データを cLang-8 から、申請なしで使える W&I+LOCNESS v2.1 に変え、1 つのノートブックで最後まで実行できるようにしました。Fast GECToR は 2023 年以降更新されていないので、`uv` で Python 3.10 の環境を作ります。
 
@@ -96,10 +101,10 @@ GPU を使う場合は、Colab の「ランタイム」→「ランタイムの�
   - 最終確認 2026/12/11
   - （書籍 4-2-4・4-2-5）BLEU を定義式から実装し、書籍の図 4.11（参照訳の数と BLEU）の再現と、言い換えや否定に対する BLEU の限界を確かめます。ノイズを含む対訳コーパスを長さの比や IBM Model 1 の信頼度でふるいにかけ、単語アライメントが改善することも確かめます。
 - **GPU 推奨** · [機械翻訳の自動評価と人手評価の相関（BLEU・chrF・BERTScore・COMET・品質推定）](notebooks/ch4_mt_eval.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_mt_eval.ipynb)
-  - 最終確認 2026/11/25
+  - 最終確認 2026/12/17
   - （書籍 2-3・2-4・4-2-4）WMT22 の英日翻訳 13 システムの訳文と人手評価を使い、参照訳を使う評価（BLEU・chrF・BERTScore・COMET）と参照訳を使わない品質推定 (COMET-QE) の人手評価との相関を、文単位とシステム単位で比べます。参照訳が 1 つしかないために正しい言い換えが低く出る例と、参照訳を増やすと相関が上がる様子も確認できます。
 - **GPU 必須** · [Eole による英日ニューラル機械翻訳演習](notebooks/ch4_eole.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_eole.ipynb)
-  - 最終確認 2026/12/11
+  - 最終確認 2026/12/17
   - （書籍 4-4「演習：機械翻訳」）田中コーパスで英日のニューラル機械翻訳を訓練し、開発データの BLEU でチェックポイントを選んで、テストデータの訳文を評価します。
   - 書籍からの変更：書籍で使っている `fairseq` は 2022 年で開発が止まっていて Colab では動かせないので、[Eole](https://github.com/eole-nlp/eole) を使います（Colab の Python 3.13 では依存ライブラリが入らないので、`uv` で Python 3.12 の環境を作ります）。コマンドと設定ファイルの対応表はノートブックの末尾にあります。以前に掲載していた OpenNMT-py 版のノートブック（OpenNMT-py は 2024 年の v3.5.1 で開発が止まり、Eole が後継です）は[アーカイブ](misc/ch4_opennmt.ipynb)にあります。
 - **GPU 推奨** · [対話システムの基礎（ルールベース・検索型・タスク指向対話・検索拡張生成 RAG・評価・生成ベース）](notebooks/ch4_dialogue.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/notebooks/ch4_dialogue.ipynb)

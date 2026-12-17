@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+matplotlib-fontja
+jupyter
+sudachipy
+sudachidict_core
+sentencepiece
+sklearn-crfsuite
+seqeval
+sacrebleu
