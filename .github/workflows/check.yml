@@ -1,0 +1,100 @@
+name: Check notebooks and docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify notebooks and markdown links
+        run: |
+          python3 - << 'EOF'
+          import glob
+          import json
+          import os
+          import re
+          import sys
+
+          errors = []
+
+          # 1. Check local markdown links
+          for md_file in ["README.md", "exercise.md", "errata.md"]:
+              with open(md_file, encoding="utf-8") as f:
+                  text = f.read()
+              for label, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text):
+                  if target.startswith(("http://", "https://", "#")):
+                      continue
+                  path = target.split("#")[0]
+                  if not os.path.exists(path):
+                      errors.append(f"{md_file}: broken local link ({target})")
+
+          with open("README.md", encoding="utf-8") as f:
+              readme_text = f.read()
+          with open("exercise.md", encoding="utf-8") as f:
+              exercise_text = f.read()
+
+          # 2. Check all notebooks
+          notebooks = sorted(glob.glob("notebooks/*.ipynb"))
+          if not notebooks:
+              errors.append("No notebooks found under notebooks/")
+
+          for nb_path in notebooks:
+              if nb_path not in readme_text:
+                  errors.append(f"{nb_path}: not referenced in README.md")
+              if nb_path not in exercise_text:
+                  errors.append(f"{nb_path}: not referenced in exercise.md")
+
+              try:
+                  with open(nb_path, encoding="utf-8") as f:
+                      raw = f.read()
+                  nb = json.loads(raw)
+              except Exception as exc:
+                  errors.append(f"{nb_path}: invalid JSON ({exc})")
+                  continue
+
+              if "cells" not in nb or "metadata" not in nb or "nbformat" not in nb:
+                  errors.append(f"{nb_path}: missing required nbformat fields")
+                  continue
+
+              expected_badge = f"https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/{nb_path}"
+              if expected_badge not in raw:
+                  errors.append(f"{nb_path}: missing or mismatched Colab badge URL ({expected_badge})")
+
+              leaks = sorted(set(re.findall(r"(?:/home/[a-zA-Z0-9_.-]+|/Users/[a-zA-Z0-9_.-]+)", raw)))
+              if leaks:
+                  errors.append(f"{nb_path}: leaked local path(s) {leaks}")
+
+              widgets = nb.get("metadata", {}).get("widgets")
+              if widgets is not None:
+                  widget_state = widgets.get("application/vnd.jupyter.widget-state+json")
+                  if not isinstance(widget_state, dict) or "state" not in widget_state:
+                      errors.append(f"{nb_path}: invalid metadata.widgets (missing 'state')")
+
+              code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+              exec_counts = [c.get("execution_count") for c in code_cells]
+              if exec_counts != list(range(1, len(code_cells) + 1)):
+                  errors.append(f"{nb_path}: non-sequential execution_count {exec_counts}")
+
+              for idx, cell in enumerate(nb["cells"]):
+                  if cell.get("cell_type") == "code":
+                      for out in cell.get("outputs", []):
+                          if out.get("output_type") == "error":
+                              errors.append(
+                                  f"{nb_path} cell {idx}: error output {out.get('ename')}: {out.get('evalue')}"
+                              )
+
+          if errors:
+              print("FAILED:")
+              for err in errors:
+                  print(" -", err)
+              sys.exit(1)
+
+          print(f"OK: verified {len(notebooks)} notebooks and markdown links.")
+          EOF
