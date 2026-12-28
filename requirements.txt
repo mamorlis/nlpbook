@@ -11,3 +11,5 @@ sentencepiece
 sklearn-crfsuite
 seqeval
 sacrebleu
+# Note: notebooks/ch2_word_embeddings.ipynb (Japanese BERT section) additionally requires:
+# torch, transformers, fugashi, unidic-lite

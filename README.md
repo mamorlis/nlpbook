@@ -13,7 +13,7 @@
 
 GPU を使う場合は、Colab の「ランタイム」→「ランタイムのタイプを変更」で、ハードウェア アクセラレータに GPU（T4 など）を選んでください。
 
-ローカル環境で CPU 向けノートブックを実行する場合は、[requirements.txt](requirements.txt) を利用できます（`pip install -r requirements.txt`）。
+ローカル環境で CPU 向けノートブックを実行する場合は、[requirements.txt](requirements.txt) を利用できます（`pip install -r requirements.txt`）。なお、CPU 区分の [単語埋め込み（分散表現）と文脈付き埋め込みの比較](notebooks/ch2_word_embeddings.ipynb) で日本語 BERT の節を実行する場合のみ、追加で `torch`・`transformers`・`fugashi`・`unidic-lite` が必要です（Colab ではノートブック先頭のセルで自動インストールされます）。
 
 **書籍の演習ノートブック（4 本）**:
 [2-4 品質推定](notebooks/ch1_qe.ipynb) · [3-4 文法誤り検出・訂正](notebooks/ch3_gector.ipynb) · [4-4 機械翻訳](notebooks/ch4_eole.ipynb) · [5-6 アノテーション](notebooks/ch5_annotation.ipynb)
