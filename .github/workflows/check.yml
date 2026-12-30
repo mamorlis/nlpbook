@@ -21,8 +21,45 @@ jobs:
           import os
           import re
           import sys
+          import unicodedata
 
           errors = []
+
+          def is_cm_punct(ch):
+              return unicodedata.category(ch).startswith(("P", "S"))
+
+          def is_cm_space(ch):
+              return not ch or ch.isspace()
+
+          def check_commonmark_bold(md_text):
+              # Mask code/math spans with an alphanumeric placeholder so **`foo`** does not collapse to ****
+              s = re.sub(r"```.*?```", "CODESPAN", md_text, flags=re.S)
+              s = re.sub(r"\$\$.*?\$\$", "CODESPAN", s, flags=re.S)
+              s = re.sub(r"`[^`\n]+`", "CODESPAN", s)
+              s = re.sub(r"\$[^$\n]+\$", "CODESPAN", s)
+              bugs = []
+              for line in s.splitlines():
+                  for m in re.finditer(r"\*\*([^*\n]+?)\*\*", line):
+                      inner = m.group(1)
+                      prev_ch = line[m.start() - 1] if m.start() > 0 else ""
+                      next_ch = line[m.end()] if m.end() < len(line) else ""
+                      first_ch, last_ch = inner[0], inner[-1]
+                      left_ok = (not is_cm_space(first_ch)) and (
+                          (not is_cm_punct(first_ch)) or is_cm_space(prev_ch) or is_cm_punct(prev_ch)
+                      )
+                      right_ok = (not is_cm_space(last_ch)) and (
+                          (not is_cm_punct(last_ch)) or is_cm_space(next_ch) or is_cm_punct(next_ch)
+                      )
+                      if not left_ok or not right_ok:
+                          bugs.append(f"{prev_ch}**{inner}**{next_ch}")
+              return bugs
+
+          COLAB_PREFIX = "https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/"
+          GH_PREFIXES = (
+              "https://github.com/mamorlis/nlpbook/blob/main/",
+              "https://github.com/mamorlis/nlpbook/raw/main/",
+              "https://github.com/mamorlis/nlpbook/tree/main/",
+          )
 
           # 1. Check local markdown links
           for md_file in ["README.md", "exercise.md", "errata.md"]:
@@ -63,7 +100,7 @@ jobs:
                   errors.append(f"{nb_path}: missing required nbformat fields")
                   continue
 
-              expected_badge = f"https://colab.research.google.com/github/mamorlis/nlpbook/blob/main/{nb_path}"
+              expected_badge = f"{COLAB_PREFIX}{nb_path}"
               if expected_badge not in raw:
                   errors.append(f"{nb_path}: missing or mismatched Colab badge URL ({expected_badge})")
 
@@ -72,10 +109,13 @@ jobs:
                   errors.append(f"{nb_path}: leaked local path(s) {leaks}")
 
               widgets = nb.get("metadata", {}).get("widgets")
+              widget_state_dict = None
               if widgets is not None:
                   widget_state = widgets.get("application/vnd.jupyter.widget-state+json")
                   if not isinstance(widget_state, dict) or "state" not in widget_state:
                       errors.append(f"{nb_path}: invalid metadata.widgets (missing 'state')")
+                  else:
+                      widget_state_dict = widget_state["state"]
 
               code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
               exec_counts = [c.get("execution_count") for c in code_cells]
@@ -83,12 +123,40 @@ jobs:
                   errors.append(f"{nb_path}: non-sequential execution_count {exec_counts}")
 
               for idx, cell in enumerate(nb["cells"]):
-                  if cell.get("cell_type") == "code":
+                  if cell.get("cell_type") == "markdown":
+                      src = "".join(cell.get("source", []))
+                      for label, target in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", src):
+                          t = target.split("#")[0]
+                          if t.startswith(COLAB_PREFIX):
+                              rel = t[len(COLAB_PREFIX):]
+                              if not os.path.exists(rel):
+                                  errors.append(f"{nb_path} cell {idx}: broken Colab link ({target})")
+                          elif any(t.startswith(p) for p in GH_PREFIXES):
+                              for p in GH_PREFIXES:
+                                  if t.startswith(p):
+                                      rel = t[len(p):]
+                                      if not os.path.exists(rel):
+                                          errors.append(f"{nb_path} cell {idx}: broken GitHub repo link ({target})")
+                                      break
+                          elif t and not t.startswith(("http://", "https://", "mailto:", "#")):
+                              rel = os.path.normpath(os.path.join(os.path.dirname(nb_path), t))
+                              if not os.path.exists(rel):
+                                  errors.append(f"{nb_path} cell {idx}: broken relative link ({target})")
+                      for bug in check_commonmark_bold(src):
+                          errors.append(f"{nb_path} cell {idx}: CommonMark bold flanking bug ({bug})")
+                  elif cell.get("cell_type") == "code":
                       for out in cell.get("outputs", []):
                           if out.get("output_type") == "error":
                               errors.append(
                                   f"{nb_path} cell {idx}: error output {out.get('ename')}: {out.get('evalue')}"
                               )
+                          wv = out.get("data", {}).get("application/vnd.jupyter.widget-view+json")
+                          if wv is not None:
+                              model_id = wv.get("model_id")
+                              if widget_state_dict is None or model_id not in widget_state_dict:
+                                  errors.append(
+                                      f"{nb_path} cell {idx}: dangling widget-view+json (model_id={model_id})"
+                                  )
 
           if errors:
               print("FAILED:")
