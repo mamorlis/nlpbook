@@ -169,3 +169,5 @@ EPUB/PDF 版は[技術評論社のページ](https://gihyo.jp/dp/ebook/2024/978-
 ## ライセンス
 
 本リポジトリのノートブック・コードは [MIT License](LICENSE) のもとで公開しています。
+
+`slides/` の講義スライド（© 小町守）は [クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.ja) のもとで公開しています。
